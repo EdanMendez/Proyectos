@@ -1,0 +1,109 @@
+<nav class="navbar">
+    <ul>
+        <li><a href="Inicio.html">Inicio</a></li>
+        <li><a href="#">Eficiencia de Plantas</a></li>
+            <ul>
+                <li><a href="#">Planta 2</a></li>
+                <li><a href="#">Planta 3</a></li>
+                <li><a href="#">Planta 7</a></li>
+                <li><a href="#">Planta 14A</a></li>
+                <li><a href="#">Planta 14B</a></li>
+            </ul>
+        <li><a href="Inicio.html">Reportes de Marcaciones</a></li>
+        <li><a href="Inicio.html">Indicadores de Ingeniería</a></li>
+    </ul>
+</nav>
+
+
+<nav class="navbar">
+    <ul>
+        <li><a href="Inicio.html">Inicio</a></li>
+        <li>
+            <a href="#">Eficiencia de Plantas</a>
+            <ul>
+                <li><a href="#">Planta 2</a></li>
+                <li><a href="#">Planta 3</a></li>
+                <li><a href="#">Planta 7</a></li>
+                <li><a href="#">Planta 14A</a></li>
+                <li><a href="#">Planta 14B</a></li>
+            </ul>
+        </li>
+        <li><a href="#">Reportes de Marcaciones</a></li>
+            <ul>
+                <li><a href="#">Reporte General</a></li>
+                <li><a href="#">Marcaciones Planta 2</a></li>
+                <li><a href="#">Marcaciones Planta 3</a></li>
+                <li><a href="#">Marcaciones Planta 14A</a></li>
+                <li><a href="#">Marcaciones Planta 14B</a></li>
+            </ul>
+        <li><a href="#">Indicadores de Ingeniería</a></li>
+    </ul>
+</nav>
+
+
+
+<section>
+    <div class="iframe">
+    <iframe class="powerBi" id="a419b50d-1f16-4b1f-ad67-0192f81a3610" src="https://app.powerbi.com/view?r=eyJrIjoiMjE5YmQ1NWMtMmQ2ZS00YzM1LWFjNjQtZjcxM2I2NDU3YWQwIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9" frameborder="0" allowFullScreen="true"></iframe>
+    <button id="toggleButton">Transiciones</button>
+    <script>
+        var reportPages = [
+        {url: "https://app.powerbi.com/view?r=eyJrIjoiMjE5YmQ1NWMtMmQ2ZS00YzM1LWFjNjQtZjcxM2I2NDU3YWQwIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9", duration: 64000},
+        {url: "https://app.powerbi.com/view?r=eyJrIjoiMjE5YmQ1NWMtMmQ2ZS00YzM1LWFjNjQtZjcxM2I2NDU3YWQwIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSectionb7e8296d428980e905ac", duration: 154000},
+        {url: "https://app.powerbi.com/view?r=eyJrIjoiMjE5YmQ1NWMtMmQ2ZS00YzM1LWFjNjQtZjcxM2I2NDU3YWQwIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection0f701220dd2884ddaa48", duration: 229000}
+        ];
+
+
+        var currentIndex = 0;
+        var iframe = document.getElementById("a419b50d-1f16-4b1f-ad67-0192f81a3610");
+        var toggleButton = document.getElementById("toggleButton");
+        var timer;
+
+        function changePage(){
+            currentIndex = (currentIndex + 1) % reportPages.length;
+            iframe.src = reportPages[currentIndex].url;
+            // Establecer el tiempo para la siguiente página
+        var duration = reportPages[currentIndex].duration;
+        clearInterval(timer); // Limpiar el temporizador anterior
+        timer = setInterval(changePage, duration); // Establecer el nuevo temporizador
+        }
+        function toggleAutoRefresh(){
+        if (timer){
+            clearInterval(timer);
+            timer = null;
+            toggleButton.textContent = "Activar";
+        } else{
+            // Iniciar el temporizador con la duración de la primera página
+            var duration = reportPages[currentIndex].duration;
+            timer = setInterval(changePage, duration);
+            toggleButton.textContent = "Desactivar";
+        }
+        
+    }
+
+     toggleButton.addEventListener("click", toggleAutoRefresh);
+
+        </script>
+        </div>
+    </section>
+
+
+
+    <div class="iframe">
+        <iframe class="powerBi" id="06445f33-5c17-4046-adc7-7cc95de0fd01" src="https://app.powerbi.com/view?r=eyJrIjoiNzU2ZjBhYTAtODk2Ny00ODQ3LWJkZGItMGUwYjQzYmUzYTE4IiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9" frameborder="0" allowFullScreen="true"></iframe>
+        <button id="toggleButton">
+            <img id="logoActivate" src="Images/Play.png" width="30px" alt="Activar">
+            <img id="logoDesactivate" src="Images/pause.png" width="30px" alt="Desactivar">
+        </button>
+        <script>
+            var reportPages = [
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiNzU2ZjBhYTAtODk2Ny00ODQ3LWJkZGItMGUwYjQzYmUzYTE4IiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection42ce8f760a5a37041420", duration: 64000},
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiNzU2ZjBhYTAtODk2Ny00ODQ3LWJkZGItMGUwYjQzYmUzYTE4IiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSectionb7e8296d428980e905ac", duration: 154000},
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiNzU2ZjBhYTAtODk2Ny00ODQ3LWJkZGItMGUwYjQzYmUzYTE4IiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection0f701220dd2884ddaa48", duration: 229000}
+            ];
+    
+    
+            var currentIndex = 0;
+            var iframe = document.getElementById("06445f33-5c17-4046-adc7-7cc95de0fd01");
+            var toggleButton = document.getElementById("toggleButton");
+            var timer;

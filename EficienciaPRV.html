@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IngProject</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="Images/iconR.png">
+    <link rel="stylesheet" href="Css/Style.css">
+</head>
+<body>
+    <header>
+        <div class="contentPRV">
+    
+            <div class="menu container">
+                <a href="Inicio.html" class="logoPRV">
+                    <img src="Images/PRV1.png" width="75px" height="60px" alt="Logo">
+                    <img src="Images/PRV2.png" width="250px" height="50px" alt="Logo">
+                </a>
+                <input type="checkbox" id="menuPRV" />
+                <label for="menuPRV">
+                    <img src="Images/menu.png" class="menu-iconoPRV" alt="menú">
+                </label>
+                <nav class="navbarPRV">
+                    <ul>
+                        <li><a href="Inicio.html">Inicio</a></li>
+                        <li>
+                            <a href="#">Eficiencia de Plantas</a>
+                            <ul>
+                                <li><a href="EficienciaPL2.html">Planta 2</a></li>
+                                <li><a href="EficienciaPL3.html">Planta 3</a></li>
+                                <li><a href="EficienciaPL7.html">Planta 7</a></li>
+                                <li><a href="EficienciaPL14A.html">Planta 14A</a></li>
+                                <li><a href="EficienciaPL14B.html">Planta 14B</a></li>
+                                <li><a href="EficienciaPRV.html">Providence</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">Reportes de Marcaciones</a>
+                            <ul>
+                                <li><a href="MarcasGeneral.html">Reporte General</a></li>
+                                <li><a href="MarcasPL2.html">Marcaciones Planta 2</a></li>
+                                <li><a href="MarcasPL3.html">Marcaciones Planta 3</a></li>
+                                <li><a href="MarcasPL14A.html">Marcaciones Planta 14A</a></li>
+                                <li><a href="MarcasPL14B.html">Marcaciones Planta 14B</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Indicadores de Ingeniería</a>
+                            <ul>
+                                <li><a href="IndicadorMapeos.html">Indicador de Mapeos</a></li>
+                                <li><a href="IndicadorIrregulares.html">Indicador de Recuperación de Irregulares</a></li>
+                                <li><a href="Censo.html">Censo</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                 
+                
+            </div>
+
+        </div>
+    </header>
+    <section>
+        <div class="iframe">
+        <iframe class="powerBi" id="22e648f9-b5cb-4c4d-b2e4-02035587a591" src="https://app.powerbi.com/view?r=eyJrIjoiYWU0ZjBiNWYtNTNmNC00NmMwLTkzMjYtNDY1OTk3YTkzNjJhIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9" frameborder="0" allowFullScreen="true"></iframe>
+        <button id="toggleButton">
+            <img id="logoActivate" src="Images/PlayPRV.png" width="30px" alt="Activar">
+            <img id="logoDesactivate" src="Images/pausePRV.png" width="30px" alt="Desactivar">
+        </button>
+        <script>
+            var reportPages = [
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiYWU0ZjBiNWYtNTNmNC00NmMwLTkzMjYtNDY1OTk3YTkzNjJhIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection42ce8f760a5a37041420", duration: 64000},
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiYWU0ZjBiNWYtNTNmNC00NmMwLTkzMjYtNDY1OTk3YTkzNjJhIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSectionb7e8296d428980e905ac", duration: 154000},
+            {url: "https://app.powerbi.com/view?r=eyJrIjoiYWU0ZjBiNWYtNTNmNC00NmMwLTkzMjYtNDY1OTk3YTkzNjJhIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection0f701220dd2884ddaa48", duration: 229000}
+            ];
+    
+    
+            var currentIndex = 0;
+            var iframe = document.getElementById("22e648f9-b5cb-4c4d-b2e4-02035587a591");
+            var toggleButton = document.getElementById("toggleButton");
+            var timer;
+    
+            function changePage(){
+                currentIndex = (currentIndex + 1) % reportPages.length;
+                iframe.src = reportPages[currentIndex].url;
+                // Establecer el tiempo para la siguiente página
+            var duration = reportPages[currentIndex].duration;
+            clearInterval(timer); // Limpiar el temporizador anterior
+            timer = setInterval(changePage, duration); // Establecer el nuevo temporizador
+            }
+
+            function toggleAutoRefresh(){
+            if (timer){
+                clearInterval(timer);
+                timer = null;
+                // toggleButton.textContent = "Activar";
+                document.getElementById("logoActivate").style.display = "block"; //Mostrar la imagen de activar
+                document.getElementById("logoDesactivate").style.display = "none"; //OCultar la imagen de desactivar
+            } else{ 
+                // Iniciar el temporizador con la duración de la primera página
+                var duration = reportPages[currentIndex].duration;
+                timer = setInterval(changePage, duration);
+                // toggleButton.textContent = "Desactivar";
+                document.getElementById("logoActivate").style.display = "none"; //ocultar la imagen activar
+                document.getElementById("logoDesactivate").style.display = "block"; //Mostra la imagen de desactivar
+            }
+            
+        }
+    
+         toggleButton.addEventListener("click", toggleAutoRefresh);
+    
+            </script>
+            </div>
+        </section>
+
+</body>
+</html>
